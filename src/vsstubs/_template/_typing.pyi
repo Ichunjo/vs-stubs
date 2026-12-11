@@ -105,7 +105,7 @@ class _VSCallback_std_FrameEval_eval_2(Protocol):
 class _VSCallback_std_FrameEval_eval_3(Protocol):
     def __call__(self, *, n: int, f: VideoFrame | list[VideoFrame]) -> VideoNode: ...
 
-type _VSCallback_std_FrameEval_eval = (  # noqa: PYI047
+type _VSCallback_std_FrameEval_eval = (  # ruff: ignore[unused-private-type-alias]
     _VSCallback_std_FrameEval_eval_0
     | _VSCallback_std_FrameEval_eval_1
     | _VSCallback_std_FrameEval_eval_2
@@ -118,7 +118,7 @@ class _VSCallback_std_Lut_function_0(Protocol):
 class _VSCallback_std_Lut_function_1(Protocol):
     def __call__(self, *, x: float) -> _FloatLike: ...
 
-type _VSCallback_std_Lut_function = _VSCallback_std_Lut_function_0 | _VSCallback_std_Lut_function_1  # noqa: PYI047
+type _VSCallback_std_Lut_function = _VSCallback_std_Lut_function_0 | _VSCallback_std_Lut_function_1  # ruff: ignore[unused-private-type-alias]
 
 class _VSCallback_std_Lut2_function_0(Protocol):
     def __call__(self, *, x: int, y: int) -> _IntLike: ...
@@ -126,7 +126,7 @@ class _VSCallback_std_Lut2_function_0(Protocol):
 class _VSCallback_std_Lut2_function_1(Protocol):
     def __call__(self, *, x: float, y: float) -> _FloatLike: ...
 
-type _VSCallback_std_Lut2_function = _VSCallback_std_Lut2_function_0 | _VSCallback_std_Lut2_function_1  # noqa: PYI047
+type _VSCallback_std_Lut2_function = _VSCallback_std_Lut2_function_0 | _VSCallback_std_Lut2_function_1  # ruff: ignore[unused-private-type-alias]
 
 class _VSCallback_std_ModifyFrame_selector_0(Protocol):
     def __call__(self, *, n: int, f: VideoFrame) -> VideoFrame: ...
@@ -137,7 +137,7 @@ class _VSCallback_std_ModifyFrame_selector_1(Protocol):
 class _VSCallback_std_ModifyFrame_selector_2(Protocol):
     def __call__(self, *, n: int, f: VideoFrame | list[VideoFrame]) -> VideoFrame: ...
 
-type _VSCallback_std_ModifyFrame_selector = (  # noqa: PYI047
+type _VSCallback_std_ModifyFrame_selector = (  # ruff: ignore[unused-private-type-alias]
     _VSCallback_std_ModifyFrame_selector_0
     | _VSCallback_std_ModifyFrame_selector_1
     | _VSCallback_std_ModifyFrame_selector_2

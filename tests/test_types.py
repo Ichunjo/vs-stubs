@@ -27,12 +27,12 @@ def test_parse_type_basic() -> None:
 
 def test_parse_type_union() -> None:
     # Union[int, float] -> IntLike | FloatLike
-    parsed = parse_type(Union[int, float])  # noqa: UP007
+    parsed = parse_type(Union[int, float])  # ruff: ignore[non-pep604-annotation-union]
     assert repr(parsed) == "_IntLike | _FloatLike"
 
 
 def test_parse_type_anystr() -> None:
-    parsed = parse_type(Union[str, bytes, bytearray])  # noqa: UP007
+    parsed = parse_type(Union[str, bytes, bytearray])  # ruff: ignore[non-pep604-annotation-union]
     assert isinstance(parsed, UnionLike)
     assert repr(parsed) == "_AnyStr"
 

@@ -139,7 +139,7 @@ def output_stubs(
                 wheel_path = build_wheel(output_dir, tmpl)
                 print(wheel_path, file=sys.stdout)
                 console.print(f"[green]Wheel built successfully at:[/green] {wheel_path}")
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
                 console.print(f"[red]Error building wheel: {e}[/red]")
                 return
         else:

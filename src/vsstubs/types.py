@@ -11,7 +11,7 @@ from vapoursynth import AudioNode, Core, Func, VideoNode
 
 from .constants import _ATTR_IMPL_END, _ATTR_IMPL_START, _IMPL_END, _IMPL_START
 
-type _CoreLike = Core | VideoNode | AudioNode  # noqa: PYI047
+type _CoreLike = Core | VideoNode | AudioNode  # ruff: ignore[unused-private-type-alias]
 type _CoreLikeStr = str
 
 
@@ -68,12 +68,10 @@ class Implementation(NamedTuple):
         stub.append(f"class _{self.namespace}:")
 
         for core_name, funcs in self.functions.items():
-            stub.append(indent + f"class _{core_name}_bound:")
-            stub.append(indent * 2 + "class Plugin(_VSPlugin):")
+            stub.extend((indent + f"class _{core_name}_bound:", indent * 2 + "class Plugin(_VSPlugin):"))
 
             for func in funcs:
-                stub.append(indent * 3 + "@" + (func.wrapper))
-                stub.append(indent * 3 + "def " + func.signature)
+                stub.extend((indent * 3 + "@" + func.wrapper, indent * 3 + "def " + func.signature))
             stub[-1] = stub[-1] + "\n"
 
         stub.append(_IMPL_END.format(name=self.namespace))
