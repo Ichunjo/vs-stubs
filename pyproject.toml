@@ -52,6 +52,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-mock>=3.15.1",
     "ruff>=0.17,<0.18",
+    "ty~=1.4.0",
 ]
 
 [tool.hatch.version]
@@ -132,6 +133,44 @@ matches = "src/vsstubs/_template/**"
 bad-dunder-all = "ignore"
 bad-override = "ignore"
 missing-override-decorator = "ignore"
+
+[tool.ty.environment]
+python-platform = "all"
+extra-paths = ["stubs"]
+
+[tool.ty.src]
+respect-ignore-files = true
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ty.rules]
+missing-override-decorator = "error"
+missing-type-argument = "error"
+redundant-cast = "error"
+redundant-condition = "error"
+dynamic-function-decorator-return = "error"
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"
+blanket-ignore-comment = "error"
+unsupported-dynamic-base = "warn"
+
+[tool.ty.analysis]
+strict-equality-semantics = true
+strict-generic-narrowing = true
+
+[[tool.ty.overrides]]
+include = ["stubs/vapoursynth/**"]
+
+[tool.ty.overrides.rules]
+all = "ignore"
+
+[[tool.ty.overrides]]
+include = ["src/vsstubs/_template/**"]
+
+[tool.ty.overrides.rules]
+missing-override-decorator = "ignore"
+incompatible-method-override = "ignore"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

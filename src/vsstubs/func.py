@@ -75,7 +75,13 @@ def output_stubs(
     pinters = retrieve_plugins(cores)
 
     if input_file:
-        tmpl = Path(input_file).read_text() if isinstance(input_file, (str, PathLike)) else input_file.read()
+        tmpl = (
+            Path(input_file).read_text()
+            if isinstance(input_file, (str, PathLike)) and not isinstance(input_file, IO)
+            else input_file.read()
+        )
+        if isinstance(tmpl, bytes):
+            raise NotImplementedError
         implementations = get_implementations_from_input(tmpl)
 
         if update:
@@ -127,7 +133,7 @@ def output_stubs(
 
     log.debug("output: %r", output)
 
-    if isinstance(output, (str, PathLike, NoneType)):
+    if isinstance(output, (str, PathLike, NoneType)) and not isinstance(output, IO):
         if wheel:
             output_dir = Path(output or tempfile.mkdtemp(prefix="vsstubs_"))
 
@@ -148,9 +154,11 @@ def output_stubs(
             output_path.write_text(tmpl)
             console.print("[green]Done![/green]")
             console.print(f"Stub written to {output_path}")
-    else:
+    elif isinstance(output, IO) and not isinstance(output, (str, PathLike, NoneType)):
         output.write(tmpl)
         console.print("[green]Done![/green]")
+    else:
+        raise NotImplementedError
 
 
 @register_destroy_cbs()
@@ -167,7 +175,13 @@ def check_stubs(input_file: str | PathLike[str] | IO[str]) -> dict[str, list[str
     cores = _get_cores()
     pinters = retrieve_plugins(cores)
 
-    tmpl = Path(input_file).read_text() if isinstance(input_file, (str, PathLike)) else input_file.read()
+    tmpl = (
+        Path(input_file).read_text()
+        if isinstance(input_file, (str, PathLike)) and not isinstance(input_file, IO)
+        else input_file.read()
+    )
+    if isinstance(tmpl, bytes):
+        raise NotImplementedError
     implementations = get_implementations_from_input(tmpl)
 
     old_impl = _index_by_namespace(implementations)
@@ -206,7 +220,13 @@ def list_plugins(
         console.quiet = True
 
     if input_file:
-        tmpl = Path(input_file).read_text() if isinstance(input_file, (str, PathLike)) else input_file.read()
+        tmpl = (
+            Path(input_file).read_text()
+            if isinstance(input_file, (str, PathLike)) and not isinstance(input_file, IO)
+            else input_file.read()
+        )
+        if isinstance(tmpl, bytes):
+            raise NotImplementedError
         implementations = get_implementations_from_input(tmpl)
         return [
             {"namespace": impl.namespace, "description": impl.description}

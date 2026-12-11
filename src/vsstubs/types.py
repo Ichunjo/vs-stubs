@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 from functools import cache
 from inspect import Signature
 from types import GenericAlias, NoneType
-from typing import Any, NamedTuple, Protocol, Union, get_args, get_origin, runtime_checkable
+from typing import Any, NamedTuple, Protocol, Union, get_args, get_origin, override, runtime_checkable
 
 from vapoursynth import AudioNode, Core, Func, VideoNode
 
@@ -90,6 +90,7 @@ class TypeLike:
 class AnyStr(TypeLike):
     __slots__ = ()
 
+    @override
     def __repr__(self) -> str:
         return "_AnyStr"
 
@@ -99,6 +100,7 @@ class IntLike(TypeLike):
 
     __slots__ = ()
 
+    @override
     def __repr__(self) -> str:
         return "_IntLike"
 
@@ -108,6 +110,7 @@ class FloatLike(TypeLike):
 
     __slots__ = ()
 
+    @override
     def __repr__(self) -> str:
         return "_FloatLike"
 
@@ -120,6 +123,7 @@ class UnionLike(TypeLike):
     def __init__(self, *args: Any) -> None:
         self.__args__ = args
 
+    @override
     def __repr__(self) -> str:
         repr_types = list[str]()
         for t in self.__args__:
@@ -143,16 +147,19 @@ class VSCallbackTypeLike(TypeLike):
     def __init__(self, repr: str = "_VSCallback") -> None:
         self.repr = repr
 
+    @override
     def __repr__(self) -> str:
         return self.repr
 
 
 class VideoNodeType(TypeLike):
+    @override
     def __repr__(self) -> str:
         return "VideoNode"
 
 
 class AudioNodeType(TypeLike):
+    @override
     def __repr__(self) -> str:
         return "AudioNode"
 
@@ -164,6 +171,7 @@ class SequenceLike(TypeLike):
         self._args = args
         self.repr = "_SequenceLike"
 
+    @override
     def __repr__(self) -> str:
         return self.repr + "[" + ", ".join(str(ta.__name__) for ta in self._args) + "]"
 
@@ -188,7 +196,7 @@ def parse_type(utype: Any, is_return: bool = False) -> Any:
     args = get_args(utype)
     parsed = tuple(parse_type(tuple(arg) if isinstance(arg, list) else arg, is_return) for arg in args)
 
-    if origin is Union:  # pyright: ignore[reportDeprecated]
+    if origin is Union:
         match parsed:
             case (func_t, VSCallbackTypeLike(), *_) if issubclass(func_t, Func):
                 return UnionLike(VSCallbackTypeLike(), *parsed[2:])
